@@ -1,0 +1,17 @@
+use std/resources;
+
+use folgue02/aoc/inputs;
+
+use folgue02/aoc/exceptions/SolutionNotImplemented;
+
+pub const map<number, map<number, ISolution>> $SOLUTIONS = {
+};
+
+pub string runSolution(SolutionSpec $spec, ?string $input) {
+    const $solution = $SOLUTIONS[$spec.year]?[$spec.day];
+
+    if ($solution == null)
+        throw SolutionNotImplemented();
+
+    return $solution.runSolution($spec.part, $input ?? inputs::readInput($spec));
+}

@@ -1,0 +1,4 @@
+use std/resources;
+
+pub string readInput(SolutionSpec $spec) =
+    resources::read(f"inputs/{$spec.year}/{$spec.day}/{$spec.part}.txt");

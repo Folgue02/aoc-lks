@@ -1,0 +1,20 @@
+pub class SolutionSpec {
+    pub number @year;
+    pub number @day;
+    pub number @part;
+
+    pub new(string $spec) {
+        let $segments = $spec.split('/', 3);
+        if ($segments.length() < 3)
+            throw ValueError(f"Invalid solution spec: {$spec}");
+
+        if ($segments.any(($s) -> !$s.digits?()))
+            throw ValueError(f"Invalid solution spec (not all segments are numbers): {$spec}");
+        
+        const [$year, $day, $part] = $segments.map(($s) -> $s.toNumber());
+
+        @year = $year;
+        @day = $day;
+        @part = $part;
+    }
+}

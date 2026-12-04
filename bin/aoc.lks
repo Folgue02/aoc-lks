@@ -1,0 +1,19 @@
+use folgue02/aoc/SolutionSpec;
+use folgue02/aoc/exceptions/SolutionNotImplemented;
+use folgue02/aoc/solutions::{$SOLUTIONS, runSolution};
+
+command Execution {
+    /// What solution to run, year/day/part
+    string @solutionSpec;
+
+    /// Input to pass to the solution.
+    ?string @input;
+}
+
+const $args = Execution::parse();
+const $solutionSpec = SolutionSpec($args.solutionSpec);
+
+outln($solutionSpec);
+
+const $result = runSolution($solutionSpec, $args.input);
+outln($result);

@@ -1,0 +1,14 @@
+use folgue02/aoc/exceptions/SolutionNotImplemented;
+
+pub interface ISolution {
+    string dayOne(string $input) = throw SolutionNotImplemented();
+    string dayTwo(string $input) = throw SolutionNotImplemented();
+
+    string runSolution(number $part, string $input) =
+        if ($part == 1)
+            @dayOne($input)
+        else if ($part == 2)
+            @dayTwo($input)
+        else
+            throw SolutionNotImplemented('Such solution doesn\'t exist.');
+}
