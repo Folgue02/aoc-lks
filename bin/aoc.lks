@@ -1,6 +1,7 @@
+use std/time;
+
 use folgue02/aoc/SolutionSpec;
-use folgue02/aoc/exceptions/SolutionNotImplemented;
-use folgue02/aoc/solutions::{$SOLUTIONS, runSolution};
+use folgue02/aoc/solutions::runSolution;
 
 command Execution {
     /// What solution to run, year/day/part
@@ -13,7 +14,10 @@ command Execution {
 const $args = Execution::parse();
 const $solutionSpec = SolutionSpec($args.solutionSpec);
 
-outln($solutionSpec);
-
 const $result = runSolution($solutionSpec, $args.input);
+
+const $start = time::now();
 outln($result);
+const $end = time::now();
+
+outln(f"Total time: {$end - $start}ms");

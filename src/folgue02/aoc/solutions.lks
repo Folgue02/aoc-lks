@@ -3,8 +3,12 @@ use std/resources;
 use folgue02/aoc/inputs;
 
 use folgue02/aoc/exceptions/SolutionNotImplemented;
+use folgue02/aoc/solutions/Year2026DayOne;
 
 pub const map<number, map<number, ISolution>> $SOLUTIONS = {
+    2026 => {
+        1 => Year2026DayOne()
+    }
 };
 
 pub string runSolution(SolutionSpec $spec, ?string $input) {

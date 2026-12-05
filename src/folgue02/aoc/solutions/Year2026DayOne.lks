@@ -1,0 +1,33 @@
+use folgue02/aoc/ISolution;
+
+pub class Year2026DayOne {
+    implement ISolution {
+        string dayOne(string $input) {
+            const $count = <number, number>{};
+            for ($line in $input.lines()) {
+                if ($line.blank?() || !$line.digits?())
+                    continue;
+                
+                const $number = $line.toNumber();
+                $count[$number] = ($count[$number] ?? 0) + 1;
+            }
+            const $numbers = [];
+
+            for ($number => $occs in $count) {
+                if ($numbers.length() < 3)
+                    $numbers << $number;
+                else {
+                    const $mappedOccs = $numbers.map(($n) -> $count[$n]!);
+                    const $minOccs = $mappedOccs.min()!;
+
+                    if ($minOccs < $occs) {
+                        const $indexToReplace = $mappedOccs.findIndex(($n) -> $n == $minOccs);
+                        $numbers[$indexToReplace] = $number;
+                    }
+                }
+            }
+
+            return $numbers.product().toString();
+        }
+    }
+}
