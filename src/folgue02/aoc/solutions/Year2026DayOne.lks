@@ -4,36 +4,27 @@ pub class Year2026DayOne {
     implement ISolution {
         string dayOne(string $input) {
             const $count = @countOccurrences($input);
+            outln($count);
             const $numbers = @mostOccurrences($count, 3);
     
             return $numbers.product().toString();
         }
 
         string dayTwo(string $input) {
-            unimplemented 'To be done';
+            return @mostOccurrences(@countOccurrences($input), 3, least: true).product().toString();
         }
     }
 
-    list<number> mostOccurrences(map<number, number> $count, number $length, bool $least = false) {
-        const $numbers = [];
-        for ($number => $occs in $count) {
-            if ($numbers.length() < $length)
-                $numbers << $number;
-            else {
-                const $mappedOccs = $numbers.map(($n) -> $count[$n]!);
-                const $minOccs = $mappedOccs.min()!;
+    list<number> mostOccurrences(list<list<number>> $count, number $length, bool $least = false) {
+        let $sortedOccurrences = $count.sortBy($kv -> $kv[1]);
 
-                if ($minOccs < $occs) {
-                    const $indexToReplace = $mappedOccs.findIndex(($n) -> $n == $minOccs);
-                    $numbers[$indexToReplace] = $number;
-                }
-            }
-        }
+        if (!$least)
+            $sortedOccurrences = $sortedOccurrences.reverse();
 
-        return $numbers;
+        return $sortedOccurrences.map($kv -> $kv[0]!)[..$length];
     }
     
-    map<number, number> countOccurrences(string $input) {
+    list<list<number>> countOccurrences(string $input) {
         const $count = {};
         for ($line in $input.lines()) {
             if ($line.blank?() || !$line.digits?())
@@ -43,6 +34,6 @@ pub class Year2026DayOne {
             $count[$number] = ($count[$number] ?? 0) + 1;
         }
 
-        return $count;
+        return $count.map(($k, $v) -> [$k, $v]);
     }
 }
