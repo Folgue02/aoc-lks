@@ -17,4 +17,6 @@ pub class SolutionSpec {
         @day = $day;
         @part = $part;
     }
+
+    pub string toStringSpec() = f"{@year}/{@day}/{@part}";
 }

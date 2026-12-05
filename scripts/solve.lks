@@ -1,0 +1,13 @@
+use folgue02/aoc/SolutionSpec;
+
+command Execution {
+    string @solutionSpec;
+}
+
+const $args = Execution::parse();
+
+const $spec = SolutionSpec($args.solutionSpec);
+
+%x"git add .".run();
+%x"git commit -m {$spec.toStringSpec()}".run();
+%x"git push origin master".run();
