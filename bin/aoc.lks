@@ -14,10 +14,6 @@ command Execution {
 const $args = Execution::parse();
 const $solutionSpec = SolutionSpec($args.solutionSpec);
 
-const $result = runSolution($solutionSpec, $args.input);
+const $duration = time::measure(() -> outln(runSolution($solutionSpec, $args.input)));
 
-const $start = time::now();
-outln($result);
-const $end = time::now();
-
-outln(f"Total time: {$end - $start}ms");
+outln(f"Total time: {$duration.millis()}ms");

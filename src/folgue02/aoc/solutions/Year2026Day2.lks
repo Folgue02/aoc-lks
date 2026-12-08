@@ -25,7 +25,6 @@ pub class Year2026Day2 {
             for ($char in $route) {
                 let $nextColor = Color::fromLetter($char);
                 let $diff = ($nextColor.ordinal() + 1) - ($last.ordinal() + 1);
-                outln(f"Last: {$last.ordinal() + 1}, Next/Curr: {$nextColor.ordinal() + 1} which have a diff of {$diff}");
 
                 if ($diff < 0)
                     $diff = $possibleValuesCount - $diff.abs();
