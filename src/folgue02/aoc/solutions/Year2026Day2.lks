@@ -1,0 +1,43 @@
+use folgue02/aoc/ISolution;
+
+enum Color {
+    RED('r'),
+    ORANGE('o'),
+    YELLOW('y'),
+    GREEN('g'),
+    BLUE('b'),
+    VIOLET('v');
+    
+    pub string @letter;
+
+    pub new(@letter) {}
+
+    pub static Self fromLetter(string $letter) =
+        Self::values().find($c -> $c.letter == $letter)!;
+}
+
+pub class Year2026Day2 {
+    implement ISolution {
+        string dayOne(string $route) {
+            let $last = Color::values()[0]!;
+            let $stepCount = 0;
+            let $possibleValuesCount = Color::values().length();
+            for ($char in $route) {
+                let $nextColor = Color::fromLetter($char);
+                let $diff = ($nextColor.ordinal() + 1) - ($last.ordinal() + 1);
+                outln(f"Last: {$last.ordinal() + 1}, Next/Curr: {$nextColor.ordinal() + 1} which have a diff of {$diff}");
+
+                if ($diff < 0)
+                    $diff = $possibleValuesCount - $diff.abs();
+                else if ($diff == 0)
+                    $diff = $possibleValuesCount;
+
+                $stepCount += $diff;
+                
+                $last = $nextColor;
+            }
+
+            return $stepCount.toString();
+        }
+    }    
+}

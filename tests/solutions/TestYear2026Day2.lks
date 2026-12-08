@@ -1,0 +1,17 @@
+use folgue02/aoc/solutions/Year2026Day2;
+
+const $solver = Year2026Day2();
+
+void testSimple() {
+    const $route = 'o';
+    const $expectedResult = 1;
+
+    assert $expectedResult.toString() == $solver.dayOne($route);
+}
+
+void testSample() {
+    const $route = 'obbvb';
+    const $expectedResult = 16;
+
+    assert $expectedResult.toString() == $solver.dayOne($route);
+}
