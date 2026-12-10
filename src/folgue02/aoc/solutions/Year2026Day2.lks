@@ -1,30 +1,17 @@
 use folgue02/aoc/ISolution;
 
-enum Color {
-    RED('r'),
-    ORANGE('o'),
-    YELLOW('y'),
-    GREEN('g'),
-    BLUE('b'),
-    VIOLET('v');
-    
-    pub string @letter;
-
-    pub new(@letter) {}
-
-    pub static Self fromLetter(string $letter) =
-        Self::values().find($c -> $c.letter == $letter)!;
-}
+const $LETTERS = 'roygbv';
 
 pub class Year2026Day2 {
+    
     implement ISolution {
         string dayOne(string $route) {
-            let $last = Color::values()[0]!;
+            let $last = $LETTERS.length();
             let $stepCount = 0;
-            let $possibleValuesCount = Color::values().length();
+            let $possibleValuesCount = $LETTERS.length();
             for ($char in $route) {
-                let $nextColor = Color::fromLetter($char);
-                let $diff = ($nextColor.ordinal() + 1) - ($last.ordinal() + 1);
+                let $nextColor = @valueOfColor($char);
+                let $diff = ($nextColor) - ($last);
 
                 if ($diff < 0)
                     $diff = $possibleValuesCount - $diff.abs();
@@ -38,5 +25,14 @@ pub class Year2026Day2 {
 
             return $stepCount.toString();
         }
-    }    
+    }
+
+    number valueOfColor(string $letter) {
+        for ($i in 0..=$LETTERS.length()) {
+            if ($LETTERS[$i] == $letter)
+                return $i;
+        }
+
+        throw ValueError(f"Not a valid color: {$letter}");
+    }
 }
