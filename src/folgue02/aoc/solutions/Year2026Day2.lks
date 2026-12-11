@@ -3,7 +3,6 @@ use folgue02/aoc/ISolution;
 const $LETTERS = 'roygbv';
 
 pub class Year2026Day2 {
-    
     implement ISolution {
         string dayOne(string $route) {
             let $last = $LETTERS.length();
@@ -11,20 +10,51 @@ pub class Year2026Day2 {
             let $possibleValuesCount = $LETTERS.length();
             for ($char in $route) {
                 let $nextColor = @valueOfColor($char);
-                let $diff = ($nextColor) - ($last);
-
-                if ($diff < 0)
-                    $diff = $possibleValuesCount - $diff.abs();
-                else if ($diff == 0)
-                    $diff = $possibleValuesCount;
-
-                $stepCount += $diff;
+                $stepCount += @calculateDistance($last, $nextColor);
                 
                 $last = $nextColor;
             }
 
             return $stepCount.toString();
         }
+
+        string dayTwo(string $strRoute) {
+            let $route = $strRoute.chars().map($c -> @valueOfColor($c));
+            $route.insert(0, 0);
+            let $result = [$route.removeAt(0)];
+
+            let $diffAcc = 0;
+            while ($route.length() >= 1) {
+                let $highestDiff = 0;
+                let $highestDiffIndex = 0;
+
+                let $currValue = $result.last()!;
+                for ($i in 0..$route.length()) {
+                    let $diff = @calculateDistance($currValue, $route[$i]!);
+
+                    if ($diff > $highestDiff) {
+                        $highestDiff = $diff;
+                        $highestDiffIndex = $i;
+                    }
+                }
+
+                $result << $route.removeAt($highestDiffIndex);
+                $diffAcc += $highestDiff;
+            }
+
+            return $diffAcc.toString();
+        }
+    }
+
+    number calculateDistance(number $startingPoint, number $destination) {
+        const $diff = $destination - $startingPoint;
+
+        return if ($diff < 0)
+            $LETTERS.length() - $diff.abs()
+        else if ($diff == 0)
+            $LETTERS.length()
+        else
+            $diff;
     }
 
     number valueOfColor(string $letter) {
@@ -35,4 +65,6 @@ pub class Year2026Day2 {
 
         throw ValueError(f"Not a valid color: {$letter}");
     }
+    
+    string colorOfValue(number $value) = $LETTERS[$value]!;
 }

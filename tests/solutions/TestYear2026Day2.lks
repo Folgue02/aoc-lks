@@ -3,15 +3,22 @@ use folgue02/aoc/solutions/Year2026Day2;
 const $solver = Year2026Day2();
 
 void testSimple() {
-    const $route = 'o';
+    const $program = 'o';
     const $expectedResult = 1;
 
-    assert $expectedResult.toString() == $solver.dayOne($route);
+    assert $expectedResult.toString() == $solver.dayOne($program);
 }
 
 void testSample() {
-    const $route = 'obbvb';
+    const $program = 'obbvb';
     const $expectedResult = 16;
 
-    assert $expectedResult.toString() == $solver.dayOne($route);
+    assert $expectedResult.toString() == $solver.dayOne($program);
+}
+
+void testDay2_Sample() {
+    const $input = 'rybryb';
+    const $expectedResult = '32'; // rrbbyy
+
+    assert $expectedResult == $solver.dayTwo($input);
 }
