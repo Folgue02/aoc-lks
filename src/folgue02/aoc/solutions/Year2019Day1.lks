@@ -1,0 +1,13 @@
+use folgue02/aoc/ISolution;
+
+pub class Year2019Day1 {
+    implement ISolution {
+        string dayOne(string $input) {
+            let $counter = 0;
+            for ($line in $input.lines())
+                $counter += ($line.toNumber() / 3).floor() - 2;
+            
+            return $counter.toString();
+        }
+    }
+}
