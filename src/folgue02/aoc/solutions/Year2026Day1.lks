@@ -1,6 +1,6 @@
 use folgue02/aoc/ISolution;
 
-pub class Year2026DayOne {
+pub class Year2026Day1 {
     implement ISolution {
         string dayOne(string $input) {
             const $count = @countOccurrences($input);

@@ -1,0 +1,16 @@
+use folgue02/aoc/solutions/Year2026Day3 as Solver;
+
+const $solver = Solver();
+
+void testDay1_Simplest() {
+    const $input = """
+    .#..#.
+    ......
+    ......
+    .#..#.""";
+    const $expectedResult = '1';
+    
+    $solver.dayOne($input);
+    
+    assert $expectedResult == $solver.dayOne($input);
+}

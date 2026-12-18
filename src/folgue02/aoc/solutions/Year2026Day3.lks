@@ -1,0 +1,35 @@
+use folgue02/aoc/ISolution;
+
+const $TREE = '#';
+
+pub class Year2026Day3 {
+    implement ISolution {
+        string dayOne(string $map) {
+            const $mapLines = $map.lines();
+            let $squaresFound = 0;
+            for ($y, $line in $mapLines) {
+                const $treeXs = $line.indexesOf($TREE);
+                for ($i, $x in $treeXs[..-1]) {
+                    // Corners:
+                    // Top left: $x, $y
+                    // Top right: $possibleX, $y
+                    // Bottom right: $possibleX, $y + ($possibleX - $x)
+                    // Bottom left: $x, $y + ($possibleX - $x)
+
+
+                    // First step: Find the possible X
+                    for ($possibleX in $treeXs[$i+1..]) {
+                        const $sideLength = $possibleX - $x;
+                        if ($sideLength + $y >= $map.length())
+                            break;
+
+                        if ($mapLines[$y + $sideLength]?[$possibleX] == $TREE
+                            && $mapLines[$y + $sideLength]?[$x] == $TREE)
+                            $squaresFound++;
+                    }
+                }
+            }
+            return $squaresFound.toString();
+        }
+    }
+}
