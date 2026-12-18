@@ -5,9 +5,31 @@ pub class Year2019Day1 {
         string dayOne(string $input) {
             let $counter = 0;
             for ($line in $input.lines())
-                $counter += ($line.toNumber() / 3).floor() - 2;
+                $counter += @calculateFuel($line.toNumber());
             
             return $counter.toString();
         }
+
+        string dayTwo(string $input) {
+            let $counter = 0;
+
+            for ($line in $input.lines()) {
+                let $mass = $line.toNumber();
+                let $bullshit = 0;
+
+                $mass = @calculateFuel($mass);
+                while ($mass > 0) {
+                    $bullshit += $mass;
+                    $mass = @calculateFuel($mass);
+                }
+                
+                $counter += $bullshit;
+            }
+
+            return $counter.toString();
+        }
     }
+
+    number calculateFuel(number $mass)
+        = ($mass / 3).floor() - 2;
 }
